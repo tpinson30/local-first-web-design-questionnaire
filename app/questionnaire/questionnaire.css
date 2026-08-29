@@ -1,0 +1,522 @@
+/* Ported from the original static website-questionnaire.html, scoped under
+   .webq so it can't collide with the app's global Tailwind styles. */
+
+.webq {
+  --ink: #131a21;
+  --navy: #13324f;
+  --teal: #2e6f7e;
+  --teal-soft: #e8f1f2;
+  --muted: #6b7885;
+  --paper: #f4f7f8;
+  --card: #ffffff;
+  --rule: #dee6eb;
+  --shadow: 0 1px 2px rgba(19, 50, 79, 0.05), 0 8px 24px -16px rgba(19, 50, 79, 0.28);
+  --r: 12px;
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  padding-bottom: env(safe-area-inset-bottom);
+  min-height: 100vh;
+}
+.webq *,
+.webq *::before,
+.webq *::after {
+  box-sizing: border-box;
+}
+.webq h1,
+.webq h2,
+.webq h3 {
+  font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  margin: 0;
+}
+.webq .wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+/* ---------- top bar ---------- */
+.webq .bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--rule);
+}
+.webq .bar-in {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  max-width: 760px;
+  margin: 0 auto;
+  padding-left: 18px;
+  padding-right: 18px;
+}
+.webq .pct {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.webq .track {
+  flex: 1;
+  height: 6px;
+  background: #e5ebef;
+  border-radius: 99px;
+  overflow: hidden;
+}
+.webq .fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--teal), var(--navy));
+  border-radius: 99px;
+  transition: width 0.35s ease;
+}
+.webq .btn {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 9px;
+  padding: 8px 13px;
+  border: 1px solid var(--rule);
+  background: #fff;
+  color: var(--navy);
+  white-space: nowrap;
+  min-height: 38px;
+}
+.webq .btn:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+.webq .btn.primary {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+.webq .btn.primary:hover {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+.webq .btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.webq .btn:focus-visible,
+.webq input:focus-visible,
+.webq textarea:focus-visible,
+.webq summary:focus-visible,
+.webq a:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+.webq #jump {
+  display: none;
+  border-top: 1px solid var(--rule);
+  background: #fff;
+  max-height: 62vh;
+  overflow: auto;
+}
+.webq #jump.open {
+  display: block;
+}
+.webq #jump ol {
+  list-style: none;
+  margin: 0;
+  padding: 8px 18px 16px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.webq #jump li a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 2px;
+  border-bottom: 1px solid #eef2f5;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+}
+.webq #jump li a span {
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- header ---------- */
+.webq header.hero {
+  padding: 44px 0 30px;
+}
+.webq .eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+  font-weight: 700;
+}
+.webq header.hero h1 {
+  font-size: clamp(30px, 7vw, 46px);
+  line-height: 1.08;
+  margin: 10px 0 12px;
+  color: var(--navy);
+}
+.webq header.hero p {
+  color: var(--muted);
+  margin: 0 0 8px;
+  max-width: 56ch;
+}
+.webq .note {
+  background: var(--teal-soft);
+  border: 1px solid #cfe1e4;
+  border-radius: var(--r);
+  padding: 14px 16px;
+  font-size: 13.5px;
+  color: #22434f;
+  margin-top: 22px;
+}
+.webq .note b {
+  color: var(--navy);
+}
+
+/* ---------- sections ---------- */
+.webq .part {
+  margin: 38px 0 4px;
+  padding-top: 6px;
+}
+.webq .part h2 {
+  font-size: 24px;
+  color: var(--navy);
+}
+.webq .part .rule {
+  height: 3px;
+  background: var(--teal);
+  width: 52px;
+  margin: 10px 0 10px;
+  border-radius: 2px;
+}
+.webq .part p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+.webq section.card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--r);
+  padding: 20px 20px 24px;
+  margin: 16px 0;
+  box-shadow: var(--shadow);
+  scroll-margin-top: 70px;
+}
+.webq section.card > .head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.webq section.card h3 {
+  font-size: 20px;
+  color: var(--navy);
+}
+.webq .num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--teal);
+  font-variant-numeric: tabular-nums;
+}
+.webq .blurb {
+  color: var(--muted);
+  font-size: 13.5px;
+  margin: 6px 0 0;
+}
+.webq .sub {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--teal);
+  margin: 26px 0 -2px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* ---------- questions ---------- */
+.webq .q {
+  margin-top: 20px;
+}
+.webq .q > label.qt,
+.webq .q legend {
+  display: block;
+  font-weight: 600;
+  font-size: 14.5px;
+  color: var(--ink);
+  padding: 0;
+}
+.webq .q .hint {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+  margin-top: 3px;
+}
+.webq fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.webq input[type="text"],
+.webq textarea {
+  width: 100%;
+  margin-top: 9px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 11px 12px;
+  resize: none;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.webq input[type="text"]:focus,
+.webq textarea:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(46, 111, 126, 0.13);
+  outline: none;
+}
+.webq textarea {
+  overflow: hidden;
+  min-height: 52px;
+}
+.webq ::placeholder {
+  color: #a4b0ba;
+}
+
+/* checkbox chips */
+.webq .opts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+  margin-top: 11px;
+}
+.webq .chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fff;
+  font-size: 14px;
+  line-height: 1.35;
+  min-height: 44px;
+  transition:
+    border-color 0.12s,
+    background 0.12s;
+}
+.webq .chip:hover {
+  border-color: #b9c7d1;
+}
+.webq .chip input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.webq .box {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #b9c7d1;
+  border-radius: 5px;
+  background: #fff;
+  position: relative;
+  transition: all 0.12s;
+}
+.webq .box::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0.4);
+  opacity: 0;
+  transition: all 0.12s;
+}
+.webq .chip input:checked ~ .box {
+  background: var(--teal);
+  border-color: var(--teal);
+}
+.webq .chip input:checked ~ .box::after {
+  opacity: 1;
+  transform: rotate(45deg) scale(1);
+}
+.webq .chip:has(input:checked) {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+}
+.webq .chip input:focus-visible ~ .box {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* repeatable tables */
+.webq .tbl {
+  margin-top: 12px;
+}
+.webq .trow {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 8px;
+  align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  padding: 12px;
+  border: 1px dashed var(--rule);
+  border-radius: 10px;
+  background: #fbfcfd;
+}
+.webq .trow input {
+  margin-top: 0;
+}
+.webq .trow .rm {
+  justify-self: end;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 4px 2px;
+  text-decoration: underline;
+}
+.webq .trow .rm:hover {
+  color: #b4453c;
+}
+.webq .addrow {
+  margin-top: 2px;
+  font-size: 13px;
+}
+
+/* industry picker */
+.webq .picker .opts {
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+}
+.webq .hidden {
+  display: none !important;
+}
+.webq .skipped {
+  border: 1px dashed var(--rule);
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+  text-align: center;
+  padding: 16px;
+  font-size: 13.5px;
+}
+
+/* finish */
+.webq .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.webq .saved {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 14px;
+}
+.webq footer {
+  padding: 40px 0 60px;
+  color: var(--muted);
+  font-size: 12.5px;
+  text-align: center;
+}
+.webq .toast {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  bottom: 24px;
+  background: var(--navy);
+  color: #fff;
+  padding: 11px 18px;
+  border-radius: 99px;
+  font-size: 13.5px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s;
+  z-index: 60;
+}
+.webq .toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 560px) {
+  .webq section.card {
+    padding: 17px 15px 20px;
+    border-radius: 10px;
+  }
+  .webq .opts {
+    grid-template-columns: 1fr;
+  }
+  .webq header.hero {
+    padding: 30px 0 20px;
+  }
+  .webq .bar-in {
+    gap: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .webq * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media print {
+  .webq .bar,
+  .webq .actions,
+  .webq .addrow,
+  .webq .rm,
+  .webq .note,
+  .webq footer,
+  .webq .toast {
+    display: none !important;
+  }
+  .webq {
+    background: #fff;
+    font-size: 11px;
+  }
+  .webq section.card {
+    box-shadow: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border-color: #ccc;
+  }
+  .webq .chip {
+    min-height: 0;
+    padding: 4px 6px;
+  }
+  .webq input,
+  .webq textarea {
+    border-color: #ccc;
+  }
+}

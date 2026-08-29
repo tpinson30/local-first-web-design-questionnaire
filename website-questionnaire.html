@@ -1,0 +1,783 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Website Questionnaire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#131A21; --navy:#13324F; --teal:#2E6F7E; --teal-soft:#E8F1F2;
+  --muted:#6B7885; --paper:#F4F7F8; --card:#FFFFFF; --rule:#DEE6EB;
+  --shadow:0 1px 2px rgba(19,50,79,.05), 0 8px 24px -16px rgba(19,50,79,.28);
+  --r:12px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-size:15px; line-height:1.55;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+h1,h2,h3{font-family:Newsreader,Georgia,"Times New Roman",serif; font-weight:500; margin:0}
+.wrap{max-width:760px; margin:0 auto; padding:0 18px}
+
+/* ---------- top bar ---------- */
+.bar{
+  position:sticky; top:0; z-index:40; background:rgba(255,255,255,.94);
+  backdrop-filter:saturate(1.4) blur(10px); border-bottom:1px solid var(--rule);
+}
+.bar-in{display:flex; align-items:center; gap:12px; padding:9px 0; max-width:760px; margin:0 auto; padding-left:18px; padding-right:18px}
+.pct{font-size:12px; font-weight:600; color:var(--navy); font-variant-numeric:tabular-nums; white-space:nowrap}
+.track{flex:1; height:6px; background:#E5EBEF; border-radius:99px; overflow:hidden}
+.fill{height:100%; width:0%; background:linear-gradient(90deg,var(--teal),var(--navy)); border-radius:99px; transition:width .35s ease}
+.btn{
+  font:inherit; font-size:13px; font-weight:600; cursor:pointer; border-radius:9px;
+  padding:8px 13px; border:1px solid var(--rule); background:#fff; color:var(--navy);
+  white-space:nowrap; min-height:38px;
+}
+.btn:hover{border-color:var(--teal); color:var(--teal)}
+.btn.primary{background:var(--navy); border-color:var(--navy); color:#fff}
+.btn.primary:hover{background:var(--teal); border-color:var(--teal); color:#fff}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{
+  outline:2px solid var(--teal); outline-offset:2px
+}
+#jump{display:none; border-top:1px solid var(--rule); background:#fff; max-height:62vh; overflow:auto}
+#jump.open{display:block}
+#jump ol{list-style:none; margin:0; padding:8px 18px 16px; max-width:760px; margin:0 auto}
+#jump li a{
+  display:flex; justify-content:space-between; gap:12px; align-items:center;
+  padding:11px 2px; border-bottom:1px solid #EEF2F5; color:var(--ink);
+  text-decoration:none; font-size:14px;
+}
+#jump li a span{font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums}
+
+/* ---------- header ---------- */
+header.hero{padding:44px 0 30px}
+.eyebrow{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--teal); font-weight:700}
+header.hero h1{font-size:clamp(30px,7vw,46px); line-height:1.08; margin:10px 0 12px; color:var(--navy)}
+header.hero p{color:var(--muted); margin:0 0 8px; max-width:56ch}
+.note{
+  background:var(--teal-soft); border:1px solid #CFE1E4; border-radius:var(--r);
+  padding:14px 16px; font-size:13.5px; color:#22434F; margin-top:22px;
+}
+.note b{color:var(--navy)}
+
+/* ---------- sections ---------- */
+.part{margin:38px 0 4px; padding-top:6px}
+.part h2{font-size:24px; color:var(--navy)}
+.part .rule{height:3px; background:var(--teal); width:52px; margin:10px 0 10px; border-radius:2px}
+.part p{color:var(--muted); font-size:14px; margin:0}
+
+section.card{
+  background:var(--card); border:1px solid var(--rule); border-radius:var(--r);
+  padding:20px 20px 24px; margin:16px 0; box-shadow:var(--shadow); scroll-margin-top:70px;
+}
+section.card > .head{display:flex; align-items:baseline; gap:10px; margin-bottom:4px}
+section.card h3{font-size:20px; color:var(--navy)}
+.num{font-size:12px; font-weight:700; color:var(--teal); font-variant-numeric:tabular-nums}
+.blurb{color:var(--muted); font-size:13.5px; margin:6px 0 0}
+.sub{
+  font-size:11px; letter-spacing:.12em; text-transform:uppercase; font-weight:700;
+  color:var(--teal); margin:26px 0 -2px; padding-bottom:6px; border-bottom:1px solid var(--rule);
+}
+
+/* ---------- questions ---------- */
+.q{margin-top:20px}
+.q > label.qt, .q legend{
+  display:block; font-weight:600; font-size:14.5px; color:var(--ink); padding:0;
+}
+.q .hint{display:block; color:var(--muted); font-size:12.5px; margin-top:3px}
+fieldset{border:0; margin:0; padding:0}
+input[type=text], textarea{
+  width:100%; margin-top:9px; font:inherit; font-size:16px; color:var(--ink);
+  background:#fff; border:1px solid var(--rule); border-radius:10px; padding:11px 12px;
+  resize:none; transition:border-color .15s, box-shadow .15s;
+}
+input[type=text]:focus, textarea:focus{border-color:var(--teal); box-shadow:0 0 0 3px rgba(46,111,126,.13); outline:none}
+textarea{overflow:hidden; min-height:52px}
+::placeholder{color:#A4B0BA}
+
+/* checkbox chips */
+.opts{display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:8px; margin-top:11px}
+.chip{
+  display:flex; align-items:center; gap:10px; cursor:pointer; user-select:none;
+  border:1px solid var(--rule); border-radius:10px; padding:10px 12px; background:#fff;
+  font-size:14px; line-height:1.35; min-height:44px; transition:border-color .12s, background .12s;
+}
+.chip:hover{border-color:#B9C7D1}
+.chip input{position:absolute; opacity:0; width:1px; height:1px}
+.box{
+  flex:0 0 18px; width:18px; height:18px; border:1.5px solid #B9C7D1; border-radius:5px;
+  background:#fff; position:relative; transition:all .12s;
+}
+.box::after{
+  content:""; position:absolute; left:5px; top:1px; width:5px; height:10px;
+  border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg) scale(.4); opacity:0; transition:all .12s;
+}
+.chip input:checked ~ .box{background:var(--teal); border-color:var(--teal)}
+.chip input:checked ~ .box::after{opacity:1; transform:rotate(45deg) scale(1)}
+.chip:has(input:checked){border-color:var(--teal); background:var(--teal-soft)}
+.chip input:focus-visible ~ .box{outline:2px solid var(--teal); outline-offset:2px}
+
+/* repeatable tables */
+.tbl{margin-top:12px}
+.trow{
+  display:grid; gap:8px; margin-bottom:8px; align-items:start;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  padding:12px; border:1px dashed var(--rule); border-radius:10px; background:#FBFCFD;
+}
+.trow input{margin-top:0}
+.trow .rm{
+  justify-self:end; background:none; border:0; color:var(--muted); font:inherit; font-size:12px;
+  cursor:pointer; padding:4px 2px; text-decoration:underline;
+}
+.trow .rm:hover{color:#B4453C}
+.addrow{margin-top:2px; font-size:13px}
+
+/* industry picker */
+.picker .opts{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}
+.hidden{display:none !important}
+.skipped{
+  border:1px dashed var(--rule); background:transparent; box-shadow:none;
+  color:var(--muted); text-align:center; padding:16px; font-size:13.5px;
+}
+
+/* finish */
+.actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+.saved{font-size:12px; color:var(--muted); margin-top:14px}
+footer{padding:40px 0 60px; color:var(--muted); font-size:12.5px; text-align:center}
+.toast{
+  position:fixed; left:50%; transform:translateX(-50%) translateY(20px); bottom:24px;
+  background:var(--navy); color:#fff; padding:11px 18px; border-radius:99px; font-size:13.5px;
+  font-weight:500; opacity:0; pointer-events:none; transition:all .25s; z-index:60;
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+@media (max-width:560px){
+  section.card{padding:17px 15px 20px; border-radius:10px}
+  .opts{grid-template-columns:1fr}
+  header.hero{padding:30px 0 20px}
+  .bar-in{gap:9px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important; animation:none !important}}
+
+@media print{
+  .bar,.actions,.addrow,.rm,.note,footer,.toast{display:none !important}
+  body{background:#fff; font-size:11px}
+  section.card{box-shadow:none; break-inside:avoid; page-break-inside:avoid; border-color:#ccc}
+  .chip{min-height:0; padding:4px 6px}
+  input,textarea{border-color:#ccc}
+}
+</style>
+
+<div class="bar">
+  <div class="bar-in">
+    <span class="pct" id="pct">0%</span>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <button class="btn" id="jumpBtn" aria-expanded="false">Sections</button>
+    <button class="btn primary" id="sendTop">Send</button>
+  </div>
+  <nav id="jump" aria-label="Jump to section"><ol id="jumpList"></ol></nav>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Web design project</div>
+    <h1>Client questionnaire</h1>
+    <p>Everything I need to know to build you a website that fits your business. It takes about 20&ndash;30 minutes, and you don't have to do it in one sitting.</p>
+    <div class="note">
+      <b>How this works.</b> Part 1 applies to every project. In Part 2, tick the type of business you run and only the relevant questions will appear. When you're done, tap <b>Send</b> to email or download your answers.<br><br>
+      Rough notes beat blank answers &mdash; if a question doesn't make sense, skip it and we'll talk it through. Your progress saves automatically in this browser, so you can close the page and come back.
+    </div>
+  </header>
+
+  <main id="form"></main>
+
+  <section class="card" id="finish">
+    <div class="head"><h3>Send your answers</h3></div>
+    <p class="blurb">Nothing is submitted until you choose one of these. Emailing is easiest; downloading gives you a copy to keep.</p>
+    <div class="actions">
+      <button class="btn primary" id="email">Email my answers</button>
+      <button class="btn" id="download">Download as a file</button>
+      <button class="btn" id="copy">Copy to clipboard</button>
+      <button class="btn" id="print">Save as PDF</button>
+    </div>
+    <p class="saved" id="savedNote">&nbsp;</p>
+    <p class="saved"><a href="#" id="clear" style="color:var(--muted)">Clear everything and start over</a></p>
+  </section>
+
+  <footer id="footer"></footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   EDIT THESE TWO LINES — your name and the address answers should go to.
+   ===================================================================== */
+const STUDIO = { name: "Your Studio Name", email: "hello@yourstudio.com" };
+/* ===================================================================== */
+
+/* Question types:  s = short text · l = long text · c = checkboxes · t = repeating table */
+const MODEL = [
+{part:"Part 1 — General", note:"The core information behind every website: who you are, who you're talking to, and what the site has to do. Please answer all of this.", sections:[
+
+{id:"1", title:"Business basics", items:[
+ {n:"1.1", q:"Full legal business name, and the trading name you want shown on the site", t:"s"},
+ {n:"1.2", q:"In a sentence or two, what does your business do?", t:"l"},
+ {n:"1.3", q:"How long have you been going, and how many people work there?", t:"s"},
+ {n:"1.4", q:"Physical address, and should it appear publicly on the site?", t:"l"},
+ {n:"1.5", q:"Service area or locations you serve", t:"s", h:"City, region, nationwide, or online only."},
+ {n:"1.6", q:"Public contact details for the site", t:"l", h:"Phone, email, WhatsApp/Viber — and anything you'd rather keep private."},
+ {n:"1.7", q:"Business hours, as you want them displayed", t:"l"},
+ {n:"1.8", q:"Social accounts to link", t:"l", h:"Facebook, Instagram, TikTok, LinkedIn, YouTube, X, Pinterest."}
+]},
+
+{id:"2", title:"Goals and audience", items:[
+ {n:"2.1", q:"What is the single most important thing this website must achieve?", t:"l"},
+ {n:"2.2", q:"What should visitors actually do on the site?", t:"c", o:["Call or message you","Fill in an enquiry form","Book an appointment","Buy a product online","Order food or delivery","Get directions","Download a menu or brochure","Join a mailing list","Read about you","Apply for a job","Donate"]},
+ {n:"2.3", q:"Describe your ideal customer", t:"l", h:"Age, location, budget, and what problem brings them to you."},
+ {n:"2.4", q:"What do customers usually ask before they buy?", t:"l", h:"These questions often become the headlines and the FAQ."},
+ {n:"2.5", q:"Why do customers choose you over the competition?", t:"l"},
+ {n:"2.6", q:"How will we know the site is working, six months from now?", t:"l", h:"e.g. 20 enquiries a month, 50 online orders a week, fewer calls asking for opening hours."}
+]},
+
+{id:"3", title:"Your current site and competitors", items:[
+ {n:"3.1", q:"Do you have a website now?", t:"c", one:true, o:["No, this is the first","Yes — rebuild it","Yes — refresh the design only","Yes — but I've lost access"]},
+ {n:"3.2", q:"Current website address, if you have one", t:"s"},
+ {n:"3.3", q:"What works well on it, and what frustrates you?", t:"l"},
+ {n:"3.4", q:"Who hosts it, and who has the login details?", t:"l"},
+ {n:"3.5", q:"Name three competitors' websites and what you make of each", t:"l", h:"Be blunt — \"their booking is easy\", \"theirs looks dated\"."},
+ {n:"3.6", q:"Three websites you love the look of, from any industry, and why", t:"l"},
+ {n:"3.7", q:"Anything you definitely do not want on your site?", t:"l", h:"Sliders, pop-ups, autoplay video, stock photos, dark backgrounds."}
+]},
+
+{id:"4", title:"Brand and design", items:[
+ {n:"4.1", q:"Which brand assets do you already have?", t:"c", o:["Logo (vector file)","Logo (image only)","Brand colours","Brand fonts","Brand or style guide","Professional photos","Nothing yet","I need a logo designed"]},
+ {n:"4.2", q:"Brand colours — hex codes if you have them", t:"s", h:"e.g. #13324F"},
+ {n:"4.3", q:"Pick three to five words for how the site should feel", t:"c", o:["Modern","Classic","Minimal","Bold","Warm and friendly","Luxury","Playful","Corporate","Rustic","Clean and clinical","Energetic","Calm","Handmade","Technical","Elegant","Down to earth"]},
+ {n:"4.4", q:"Any imagery, patterns or motifs that matter to your brand?", t:"l"},
+ {n:"4.5", q:"Photography — do you have your own, or do we need stock or a shoot?", t:"l"},
+ {n:"4.6", q:"Does anyone else need to approve the design?", t:"s", h:"Name and role. Useful to know before we start, not after."}
+]},
+
+{id:"5", title:"Pages and content", items:[
+ {n:"5.1", q:"Which pages do you want?", t:"c", o:["Home","About","Services","Products or shop","Menu","Pricing","Gallery or portfolio","Team","Testimonials","Blog or news","FAQ","Contact","Booking","Locations","Careers","Case studies","Privacy policy","Terms and conditions"]},
+ {n:"5.2", q:"Any other pages, or a rough structure you have in mind?", t:"l"},
+ {n:"5.3", q:"Your services or product categories, named the way you'd like them shown", t:"t", cols:["Service or product","Short description","Price or 'from'"], rows:3},
+ {n:"5.4", q:"Who is writing the website text?", t:"c", one:true, o:["I'll supply all the copy","I'll send notes, you polish them","You write it from scratch","Reuse what's on the current site"]},
+ {n:"5.5", q:"When can you realistically send text, photos and logos?", t:"s", h:"This is usually what decides the launch date."},
+ {n:"5.6", q:"How often will content need updating after launch?", t:"c", one:true, other:false, o:["Rarely or never","A few times a year","Monthly","Weekly or more"]},
+ {n:"5.7", q:"Who will do those updates?", t:"c", one:true, other:false, o:["Me or my team","You, as a paid service","Not sure yet"]}
+]},
+
+{id:"6", title:"Features", items:[
+ {n:"6.1", q:"Which features do you need?", t:"c", o:["Contact form","Online booking","Online payments","Online shop","Live chat","Newsletter signup","Google map","Photo gallery","Video","Customer reviews","Blog","Events calendar","Member login area","More than one language","Downloadable files","Search","Job listings","Social media feed"]},
+ {n:"6.2", q:"Where should enquiries from the form be sent?", t:"s", h:"An email address, or a CRM or spreadsheet."},
+ {n:"6.3", q:"Any software the site has to connect to?", t:"l", h:"POS, CRM, booking system, accounting, mailing list, delivery apps."},
+ {n:"6.4", q:"Do you have accessibility requirements?", t:"c", one:true, other:false, o:["Standard good practice is fine","WCAG 2.1 AA required","It's a legal requirement in my sector","Not sure"]}
+]},
+
+{id:"7", title:"Domain, hosting and email", items:[
+ {n:"7.1", q:"Domain name — where do you stand?", t:"c", one:true, other:false, o:["I own it","I need one registered","I want to change it","Not sure"]},
+ {n:"7.2", q:"The domain name you own or want", t:"s"},
+ {n:"7.3", q:"Where is it registered, and do you have the login?", t:"l"},
+ {n:"7.4", q:"Hosting", t:"c", one:true, other:false, o:["Already have it","I need you to arrange it","Not sure what I have"]},
+ {n:"7.5", q:"Do you use email on that domain?", t:"s", h:"If so, tell me the provider so we don't break it when the site goes live."},
+ {n:"7.6", q:"Which existing accounts will I need access to?", t:"c", o:["Google Analytics","Google Business Profile","Google Search Console","Meta Business","Mailchimp or similar","Payment gateway","None of these"]}
+]},
+
+{id:"8", title:"Search, marketing and legal", items:[
+ {n:"8.1", q:"What would someone type into Google to find a business like yours?", t:"l", h:"Five to ten phrases is ideal."},
+ {n:"8.2", q:"Which locations do you want to show up in?", t:"s"},
+ {n:"8.3", q:"Do you run paid advertising, or plan to?", t:"l"},
+ {n:"8.4", q:"Privacy policy and terms — who's providing them?", t:"c", one:true, other:false, o:["I have my own","Use standard templates","My lawyer will supply them","I need advice"]},
+ {n:"8.5", q:"Any industry rules that affect what the website can say?", t:"l", h:"Health claims, licensing, alcohol, financial disclosures, data privacy."},
+ {n:"8.6", q:"Will the site collect personal data — forms, accounts, payments?", t:"c", one:true, other:false, o:["Yes","No","Not sure"]}
+]},
+
+{id:"9", title:"Budget, timing and sign-off", items:[
+ {n:"9.1", q:"Budget range for the build", t:"c", one:true, other:false, o:["Under $1,000","$1,000 – $3,000","$3,000 – $7,000","$7,000 – $15,000","$15,000+","I'd like guidance"]},
+ {n:"9.2", q:"Is there a hard deadline, and what's driving it?", t:"l", h:"An opening date, an event, a campaign, a season."},
+ {n:"9.3", q:"Support after launch", t:"c", one:true, other:false, o:["Monthly maintenance","As needed","I'll handle it myself","Let's discuss later"]},
+ {n:"9.4", q:"Who's my main contact, and how quickly can they usually reply?", t:"l"},
+ {n:"9.5", q:"Anything else I should know before we start?", t:"l"}
+]}
+]},
+
+{part:"Part 2 — Your industry", note:"Tick the type of business you run and the right questions will appear below. Tick more than one if you need to.", picker:true, sections:[
+
+{id:"A", key:"restaurant", label:"Restaurant, café or bar", title:"Restaurants, cafés and bars", blurb:"Includes food trucks, bakeries, catering and takeaway.", items:[
+ {sub:"The basics"},
+ {n:"A1", q:"What kind of food, and what kind of experience?", t:"l", h:"Cuisine, casual or fine dining, counter service, dine-in versus takeaway."},
+ {n:"A2", q:"Average spend per head, and your busiest days and times", t:"s"},
+ {n:"A3", q:"Opening hours, including kitchen close and holiday hours", t:"l"},
+ {n:"A4", q:"Do you have more than one branch? List them", t:"l"},
+ {sub:"Your menu"},
+ {n:"A5", q:"How should the menu appear on the site?", t:"c", o:["A web page you can read and search","A downloadable PDF","Both","Photo-led grid","Embedded from an ordering app"]},
+ {n:"A6", q:"Your menu sections, in the order they should appear", t:"t", cols:["Menu section","How many items","Notes — seasonal? all day?"], rows:4},
+ {n:"A7", q:"Should prices be shown?", t:"c", one:true, other:false, o:["Yes, on everything","Yes, but not drinks","No prices","'From' prices only"]},
+ {n:"A8", q:"How often does the menu change, and who will update it?", t:"l", h:"Daily specials, seasonal changes, or a fixed menu."},
+ {n:"A9", q:"Dietary and allergen labels you need", t:"c", o:["Vegetarian","Vegan","Gluten-free","Halal","Kosher","Dairy-free","Nut allergens","Spice level","Calories","None"]},
+ {n:"A10", q:"Do you need separate menus?", t:"c", o:["Breakfast","Lunch","Dinner","All-day","Drinks or bar","Wine list","Kids","Set or tasting","Happy hour","Seasonal","Catering","Takeaway"]},
+ {n:"A11", q:"Do you have food photography, and for how many dishes?", t:"l", h:"Photos of every dish look great, but they need to be consistent quality."},
+ {n:"A12", q:"Do you have the menu in a file I can work from? What format?", t:"s"},
+ {sub:"Ordering, booking and delivery"},
+ {n:"A13", q:"How do people order?", t:"c", o:["Online ordering on the site","Link out to a delivery app","Phone orders only","Pickup","Delivery","No online ordering"]},
+ {n:"A14", q:"Which delivery or ordering platforms do you use?", t:"s", h:"Grab, Foodpanda, Uber Eats, DoorDash, your own system."},
+ {n:"A15", q:"Reservations", t:"c", o:["Booking system on the site","Phone or message only","A third-party system","Walk-in only","Large groups only"]},
+ {n:"A16", q:"Do you take private events, functions or catering enquiries?", t:"l", h:"If so, what does the enquiry form need to ask for?"},
+ {n:"A17", q:"Anything else you'd like on the site?", t:"c", o:["Gift cards","Loyalty programme","Events calendar","Job applications","Newsletter","Reviews feed","Virtual tour","Merchandise"]},
+ {sub:"Practicalities"},
+ {n:"A18", q:"Facilities worth highlighting", t:"c", o:["Parking","Outdoor seating","Wheelchair access","Wi-Fi","Pet friendly","Kids' area","Private room","Live music","Licensed bar","BYO"]},
+ {n:"A19", q:"Any awards, reviews or press mentions to feature?", t:"l"},
+ {n:"A20", q:"Anything else about the restaurant I should know?", t:"l"}
+]},
+
+{id:"B", key:"retail", label:"Shop or online store", title:"Retail and e-commerce", blurb:"Physical products sold online or in store.", items:[
+ {n:"B1", q:"What do you sell, and roughly how many products?", t:"s"},
+ {n:"B2", q:"How many categories, and how should products be grouped?", t:"l"},
+ {n:"B3", q:"Which product variations do you need?", t:"c", o:["Size","Colour","Material","Weight or volume","Bundles","Personalisation","Digital downloads","Subscriptions","None"]},
+ {n:"B4", q:"Do you have product data ready — names, descriptions, prices, SKUs?", t:"l", h:"A spreadsheet? An export from an existing store? Nothing yet?"},
+ {n:"B5", q:"Do you have photos for every product?", t:"l"},
+ {n:"B6", q:"Payment methods", t:"c", o:["Card","PayPal","Stripe","Bank transfer","Cash on delivery","GCash or local wallet","Buy now pay later","Not sure"]},
+ {n:"B7", q:"How does shipping work?", t:"l", h:"Couriers, flat rate or by weight, free shipping threshold, regions you ship to."},
+ {n:"B8", q:"Do you ship internationally, and do you need more than one currency?", t:"l"},
+ {n:"B9", q:"Your returns and refunds policy", t:"l"},
+ {n:"B10", q:"Do you hold stock, dropship, or make to order?", t:"l"},
+ {n:"B11", q:"Which shop features do you need?", t:"c", o:["Discount codes","Wishlist","Customer accounts","Product reviews","Abandoned cart emails","Related products","Gift cards","Back-in-stock alerts","Click and collect","Live stock levels","Multiple vendors","Wholesale pricing"]},
+ {n:"B12", q:"Does the shop need to sync with a POS or inventory system?", t:"l"},
+ {n:"B13", q:"Do you sell on other platforms — Shopee, Lazada, Amazon, Etsy, Instagram?", t:"l"},
+ {n:"B14", q:"Any age restrictions or licensing on what you sell?", t:"l"}
+]},
+
+{id:"C", key:"professional", label:"Professional services", title:"Professional and financial services", blurb:"Law, accounting, consulting, agencies, insurance, IT services.", items:[
+ {n:"C1", q:"What services do you offer, and which are most profitable?", t:"l"},
+ {n:"C2", q:"Who are your ideal clients, and which do you want more of?", t:"l"},
+ {n:"C3", q:"How do you charge?", t:"c", o:["Hourly","Fixed fee","Retainer","Per project","Commission","Free consult, then a quote"]},
+ {n:"C4", q:"Should pricing appear on the site?", t:"c", one:true, other:false, o:["Yes, in full","'From' prices","Packages only","No pricing"]},
+ {n:"C5", q:"What happens after someone enquires? Walk me through your process", t:"l"},
+ {n:"C6", q:"Credentials, licences, memberships or accreditations to display", t:"l"},
+ {n:"C7", q:"Team members to feature — do you have bios and headshots?", t:"l"},
+ {n:"C8", q:"Case studies or client results you're able to share", t:"l", h:"Note anything covered by confidentiality."},
+ {n:"C9", q:"Testimonials — do you have permission to publish client names?", t:"l"},
+ {n:"C10", q:"Which features do you need?", t:"c", o:["Consultation booking","Client portal","Document upload","Quote calculator","Whitepaper downloads","Webinars","Blog or insights","Newsletter"]},
+ {n:"C11", q:"Any compliance or disclaimer wording your industry requires", t:"l"}
+]},
+
+{id:"D", key:"health", label:"Clinic or health practice", title:"Health, medical and dental", blurb:"Clinics, practitioners, veterinary, therapy and allied health.", items:[
+ {n:"D1", q:"What treatments or services do you provide?", t:"l"},
+ {n:"D2", q:"Practitioners — names, qualifications, registration numbers, specialties", t:"l"},
+ {n:"D3", q:"How do patients book?", t:"c", o:["Online booking","Request form","Phone only","A third-party system","Walk-ins accepted","Telehealth"]},
+ {n:"D4", q:"Which booking or practice management software do you use?", t:"s"},
+ {n:"D5", q:"Insurance, health funds or payment schemes you accept", t:"l"},
+ {n:"D6", q:"What patient information should the site carry?", t:"c", o:["New patient forms","How to prepare for an appointment","Aftercare instructions","Fees and payment","Emergency information","Referral process","Patient portal login"]},
+ {n:"D7", q:"Which privacy or medical advertising rules apply to you?", t:"l", h:"Many regions restrict before-and-after photos, testimonials and outcome claims."},
+ {n:"D8", q:"Can you publish patient testimonials or before-and-after photos?", t:"c", one:true, other:false, o:["Yes","No, it's restricted","Yes, with written consent","Not sure"]},
+ {n:"D9", q:"Accessibility needs your patients have", t:"l", h:"Large text, screen readers, translations, clinic access information."},
+ {n:"D10", q:"Emergency or after-hours instructions to display", t:"l"}
+]},
+
+{id:"E", key:"salon", label:"Salon, spa or wellness", title:"Salons, spas and wellness", blurb:"Hair, beauty, nails, massage, barbers, tattoo, aesthetics.", items:[
+ {n:"E1", q:"Your services, with how long each takes and what it costs", t:"t", cols:["Service","Duration","Price"], rows:4},
+ {n:"E2", q:"Do prices vary by stylist level or hair length?", t:"l"},
+ {n:"E3", q:"How do clients book?", t:"c", o:["Online booking","Request form","Phone or DM only","A third-party system","Deposits required","Walk-ins"]},
+ {n:"E4", q:"Which booking software do you use, or want to use?", t:"s"},
+ {n:"E5", q:"Your cancellation and no-show policy", t:"l"},
+ {n:"E6", q:"Staff to feature — names, specialties, photos, individual booking links?", t:"l"},
+ {n:"E7", q:"Do you sell retail products or gift vouchers online?", t:"l"},
+ {n:"E8", q:"How many photos of your work do you have for the gallery?", t:"l"},
+ {n:"E9", q:"Anything else you'd like on the site?", t:"c", o:["Loyalty programme","Memberships","Packages","Patch test information","Consultation forms","Instagram feed","Job openings","Bridal or events"]}
+]},
+
+{id:"F", key:"fitness", label:"Gym or fitness studio", title:"Gyms and fitness studios", blurb:"Gyms, yoga, pilates, martial arts, personal trainers, sports clubs.", items:[
+ {n:"F1", q:"What classes or training do you offer?", t:"l"},
+ {n:"F2", q:"Memberships and packages", t:"t", cols:["Membership or package","Price","What's included"], rows:3},
+ {n:"F3", q:"What does the site need?", t:"c", o:["Class timetable","Online booking","Membership signup","Payments","Trainer profiles","Free trial offer","Member portal","Waitlists","Nutrition content","Video library","Events and competitions"]},
+ {n:"F4", q:"Does the timetable change weekly, and who updates it?", t:"l"},
+ {n:"F5", q:"Which gym management software do you use?", t:"s"},
+ {n:"F6", q:"Do you have trainer bios, certifications and photos?", t:"l"},
+ {n:"F7", q:"Facilities and equipment worth showing", t:"l"},
+ {n:"F8", q:"Waivers, health screening or age restrictions to handle", t:"l"}
+]},
+
+{id:"G", key:"realestate", label:"Real estate or property", title:"Real estate and property", blurb:"Agents, brokerages, developers, property management.", items:[
+ {n:"G1", q:"What do you handle — sales, rentals, commercial, development, management?", t:"l"},
+ {n:"G2", q:"How many listings will be live at once, and how often do they change?", t:"l"},
+ {n:"G3", q:"Where do listings come from?", t:"c", o:["Entered by hand","MLS or IDX feed","An existing CRM","Imported from a portal","Not sure"]},
+ {n:"G4", q:"What should each listing show?", t:"c", o:["Price","Bed and bath","Floor area","Lot size","Photos","Floor plans","Video tour","3D tour","Map","Nearby schools","Documents","Agent contact"]},
+ {n:"G5", q:"Should visitors be able to search and filter listings? By what?", t:"l"},
+ {n:"G6", q:"Agent profiles — how many, and do they need their own pages?", t:"l"},
+ {n:"G7", q:"Which tools do you need?", t:"c", o:["Mortgage calculator","Valuation request","Viewing booking","Saved searches","Email alerts","Tenant application","Landlord portal"]},
+ {n:"G8", q:"Licensing details and legal disclaimers required", t:"l"}
+]},
+
+{id:"H", key:"trades", label:"Trades or home services", title:"Trades, construction and home services", blurb:"Builders, plumbers, electricians, landscapers, cleaners, movers, pest control.", items:[
+ {n:"H1", q:"Your services, and any you'd like more of", t:"l"},
+ {n:"H2", q:"Service area — suburbs, radius or regions", t:"l"},
+ {n:"H3", q:"What kind of jobs do you take?", t:"c", o:["Residential","Commercial","Emergency call-outs","New build","Renovation","Maintenance contracts","Insurance work"]},
+ {n:"H4", q:"Do you quote for free, and what do you need from a customer to quote?", t:"l"},
+ {n:"H5", q:"Licence numbers, insurance and certifications to display", t:"l"},
+ {n:"H6", q:"Do you have before-and-after or project photos? How many?", t:"l"},
+ {n:"H7", q:"Which features do you need?", t:"c", o:["Quote request form","Photo upload with the enquiry","Emergency call button","Project gallery","Service area map","Reviews","Finance options","Warranty information"]},
+ {n:"H8", q:"Typical response time, and hours for emergency work", t:"l"}
+]},
+
+{id:"I", key:"hotel", label:"Hotel, rental or travel", title:"Hotels, rentals and travel", blurb:"Hotels, B&Bs, holiday rentals, tour operators, travel agents.", items:[
+ {n:"I1", q:"What type of accommodation or travel service?", t:"l"},
+ {n:"I2", q:"Rooms or packages", t:"t", cols:["Room or package","Sleeps","Rate","Notes"], rows:3},
+ {n:"I3", q:"How do guests book?", t:"c", o:["Direct booking engine","Enquiry form","Booking.com, Airbnb etc.","Phone or email","Channel manager sync"]},
+ {n:"I4", q:"Which booking or channel management system do you use?", t:"s"},
+ {n:"I5", q:"Check-in and out times, deposits, cancellation policy, minimum stay", t:"l"},
+ {n:"I6", q:"Amenities to highlight", t:"c", o:["Wi-Fi","Parking","Pool","Breakfast","Kitchen","Air-con","Pet friendly","Airport transfer","Accessible rooms","Gym","Restaurant","Events space"]},
+ {n:"I7", q:"Local attractions or itineraries to feature", t:"l"},
+ {n:"I8", q:"Do you need more than one language or currency?", t:"l"},
+ {n:"I9", q:"Seasonal pricing or peak periods to account for", t:"l"}
+]},
+
+{id:"J", key:"creative", label:"Portfolio or creative work", title:"Creative, photography and portfolios", blurb:"Photographers, designers, artists, writers, musicians, videographers.", items:[
+ {n:"J1", q:"What work do you want to show, and what do you want to be hired for?", t:"l"},
+ {n:"J2", q:"How should the portfolio be organised?", t:"l", h:"By category, client, year, project, or one continuous feed."},
+ {n:"J3", q:"Roughly how many projects or images, and how often will you add more?", t:"l"},
+ {n:"J4", q:"What kinds of media?", t:"c", o:["Photos","Video","Audio","Animation","Print work as PDF","Interactive or code","Writing samples"]},
+ {n:"J5", q:"Which portfolio features do you need?", t:"c", o:["Lightbox gallery","Client proofing area","Password-protected galleries","Print or product sales","Digital downloads","Booking or enquiry","Pricing packages","Blog"]},
+ {n:"J6", q:"Do you need image protection?", t:"l", h:"Watermarks, right-click disabled, low-resolution previews."},
+ {n:"J7", q:"Packages and pricing you'd like published, if any", t:"l"},
+ {n:"J8", q:"Image credits, licensing or usage terms to display", t:"l"}
+]},
+
+{id:"K", key:"education", label:"Education or training", title:"Education, courses and training", blurb:"Schools, tutors, online courses, training providers, coaching.", items:[
+ {n:"K1", q:"What do you teach, and to whom?", t:"l"},
+ {n:"K2", q:"Your courses or programmes", t:"t", cols:["Course or programme","Format","Length","Price"], rows:3},
+ {n:"K3", q:"How is it delivered?", t:"c", other:false, o:["In person","Live online","Self-paced online","Hybrid","One to one"]},
+ {n:"K4", q:"What does the site need?", t:"c", o:["Enrolment or application form","Online payments","Course catalogue","Student login area","Hosted course content","Certificates","Timetable","Instructor profiles","Prospectus download","Open day events","Parent portal","Alumni or results"]},
+ {n:"K5", q:"Accreditation, affiliations or exam boards to display", t:"l"},
+ {n:"K6", q:"Enrolment periods, intake dates or term structure", t:"l"},
+ {n:"K7", q:"Any child safety or data rules that affect the site?", t:"l"}
+]},
+
+{id:"L", key:"nonprofit", label:"Nonprofit, church or community", title:"Nonprofits, churches and community groups", blurb:"Charities, foundations, religious organisations, clubs, associations.", items:[
+ {n:"L1", q:"What is your mission, in a paragraph?", t:"l"},
+ {n:"L2", q:"Programmes, services or ministries to feature", t:"l"},
+ {n:"L3", q:"What does the site need?", t:"c", o:["Online donations","Recurring giving","Volunteer signup","Membership","Events calendar","Newsletter","Sermons or talks","Livestream","Impact reports","Annual accounts","Prayer or support requests","Fundraising campaigns"]},
+ {n:"L4", q:"Which payment or donation platform do you use?", t:"s"},
+ {n:"L5", q:"Registration or charity number, and any wording you're required to show", t:"l"},
+ {n:"L6", q:"Service or meeting times and locations", t:"l"},
+ {n:"L7", q:"Who will maintain the site, and how comfortable are they with technology?", t:"l"},
+ {n:"L8", q:"Do you need to show sponsors, partners or funders?", t:"l"}
+]},
+
+{id:"M", key:"events", label:"Events or venue", title:"Events, venues and entertainment", blurb:"Venues, event planners, performers, festivals, theatres.", items:[
+ {n:"M1", q:"What do you host, organise or perform?", t:"l"},
+ {n:"M2", q:"Venue capacity, layouts and spaces available", t:"l"},
+ {n:"M3", q:"What does the site need?", t:"c", o:["Event calendar","Ticket sales","Booking enquiry","Venue hire packages","Seating plan","Gallery","Vendor list","Floor plans","Press kit","Livestream","Sponsor logos","Countdown timer"]},
+ {n:"M4", q:"Do you sell tickets yourself or through a platform? Which one?", t:"l"},
+ {n:"M5", q:"Hire packages and pricing to display", t:"l"},
+ {n:"M6", q:"Catering, AV, parking and access details to include", t:"l"},
+ {n:"M7", q:"How far ahead are events published, and who updates them?", t:"l"}
+]},
+
+{id:"N", key:"auto", label:"Automotive", title:"Automotive", blurb:"Dealers, repair shops, detailing, rentals, driving schools.", items:[
+ {n:"N1", q:"What services or vehicles do you offer?", t:"l"},
+ {n:"N2", q:"What does the site need?", t:"c", o:["Vehicle inventory","Service booking","Quote request","Finance calculator","Trade-in valuation","Parts catalogue","Rental availability","Warranty information","Gallery","Reviews"]},
+ {n:"N3", q:"If you list vehicles — how many, and how are they updated?", t:"l"},
+ {n:"N4", q:"Brands, specialisations or makes you work on", t:"l"},
+ {n:"N5", q:"Certifications, dealer licences or manufacturer approvals", t:"l"},
+ {n:"N6", q:"Service pricing — a fixed menu, an hourly rate, or quote only?", t:"l"}
+]}
+]},
+
+{part:"Part 3 — Files and sign-off", note:"Almost done. This tells me what you can send over and what I'll need to source.", sections:[
+{id:"Z", title:"What you can send me", items:[
+ {n:"Z1", q:"Tick everything you have ready", t:"c", other:false, o:["Logo (AI, EPS, SVG or PSD)","Logo (PNG with transparency)","Brand guide or colour codes","Fonts or font names","Photos of your premises","Team headshots","Product or dish photos","Menu or price list file","Existing website text","Testimonials and reviews","Certifications and licences","Domain login","Hosting login","Analytics access","Social media links","Legal documents"]},
+ {n:"Z2", q:"Best way for you to send large files", t:"s", h:"Google Drive, Dropbox, WeTransfer — or I can send you an upload link."},
+ {n:"Z3", q:"Your name and role", t:"s"},
+ {n:"Z4", q:"By sending this you confirm the information is accurate, and that you own or have permission to use the logos, images and text you supply. Type your name to confirm.", t:"s"}
+]}
+]}
+];
+
+/* ---------------------------------------------------------------- build */
+const KEY = "webq-v1";
+const form = document.getElementById("form");
+const jumpList = document.getElementById("jumpList");
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ store = {}; }
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const el = (tag, cls, html) => { const n=document.createElement(tag); if(cls)n.className=cls; if(html!=null)n.innerHTML=html; return n; };
+
+function field(item, secId){
+  const id = secId + "-" + item.n;
+  const wrap = el("div","q");
+
+  if(item.t === "c"){
+    const fs = el("fieldset");
+    fs.appendChild(el("legend", null, esc(item.q) + (item.h ? `<span class="hint">${esc(item.h)}</span>` : "")));
+    const grid = el("div","opts");
+    item.o.forEach((opt,i) => {
+      const lab = el("label","chip");
+      lab.innerHTML = `<input type="checkbox" data-id="${id}" data-opt="${esc(opt)}"><span class="box"></span><span>${esc(opt)}</span>`;
+      const cb = lab.querySelector("input");
+      cb.checked = (store[id]?.opts || []).includes(opt);
+      cb.addEventListener("change", () => {
+        if(item.one && cb.checked)
+          grid.querySelectorAll("input").forEach(o => { if(o!==cb) o.checked = false; });
+        save();
+      });
+      grid.appendChild(lab);
+    });
+    fs.appendChild(grid);
+    if(item.other !== false){
+      const other = el("input");
+      other.type = "text"; other.placeholder = "Something else? Add it here";
+      other.dataset.id = id; other.dataset.other = "1";
+      other.value = store[id]?.other || "";
+      other.addEventListener("input", save);
+      fs.appendChild(other);
+    }
+    wrap.appendChild(fs);
+    return wrap;
+  }
+
+  if(item.t === "t"){
+    wrap.appendChild(el("label","qt", esc(item.q) + (item.h ? `<span class="hint">${esc(item.h)}</span>` : "")));
+    const box = el("div","tbl");
+    const saved = store[id]?.rows;
+    const n = Math.max(item.rows, saved ? saved.length : 0);
+    const addRow = (vals, focus) => {
+      const row = el("div","trow");
+      item.cols.forEach((c,i) => {
+        const inp = el("input"); inp.type="text"; inp.placeholder=c;
+        inp.setAttribute("aria-label", c);
+        inp.value = vals ? (vals[i]||"") : "";
+        inp.addEventListener("input", save);
+        row.appendChild(inp);
+      });
+      row.dataset.id = id; row.dataset.tbl = "1";
+      box.appendChild(row);
+      if(focus) row.querySelector("input").focus();
+    };
+    for(let i=0;i<n;i++) addRow(saved ? saved[i] : null);
+    wrap.appendChild(box);
+    const add = el("button","btn addrow","+ Add another row");
+    add.type = "button";
+    add.addEventListener("click", () => addRow(null, true));
+    wrap.appendChild(add);
+    return wrap;
+  }
+
+  const lab = el("label","qt", esc(item.q) + (item.h ? `<span class="hint">${esc(item.h)}</span>` : ""));
+  lab.setAttribute("for", id);
+  wrap.appendChild(lab);
+  const input = item.t === "l" ? el("textarea") : el("input");
+  if(item.t !== "l") input.type = "text";
+  input.id = id; input.dataset.id = id;
+  input.value = store[id]?.v || "";
+  input.addEventListener("input", () => { if(item.t==="l") grow(input); save(); });
+  wrap.appendChild(input);
+  if(item.t === "l") requestAnimationFrame(()=>grow(input));
+  return wrap;
+}
+
+function grow(t){ t.style.height="auto"; t.style.height = Math.max(52, t.scrollHeight+2) + "px"; }
+
+MODEL.forEach(part => {
+  const p = el("div","part");
+  p.innerHTML = `<h2>${part.part}</h2><div class="rule"></div><p>${part.note}</p>`;
+  form.appendChild(p);
+
+  if(part.picker){
+    const pick = el("section","card picker");
+    pick.innerHTML = `<div class="head"><h3>What kind of business is it?</h3></div>
+      <p class="blurb">Tick everything that applies. The matching questions will appear below.</p>`;
+    const grid = el("div","opts");
+    part.sections.forEach(s => {
+      const lab = el("label","chip");
+      lab.innerHTML = `<input type="checkbox" data-pick="${s.key}"><span class="box"></span><span>${esc(s.label)}</span>`;
+      const cb = lab.querySelector("input");
+      cb.checked = (store.__types || []).includes(s.key);
+      cb.addEventListener("change", () => { applyTypes(); save(); });
+      grid.appendChild(lab);
+    });
+    pick.appendChild(grid);
+    form.appendChild(pick);
+  }
+
+  part.sections.forEach(sec => {
+    const card = el("section","card");
+    card.id = "sec-" + sec.id;
+    if(sec.key) card.dataset.key = sec.key;
+    card.innerHTML = `<div class="head"><span class="num">${sec.id}</span><h3>${esc(sec.title)}</h3></div>` +
+                     (sec.blurb ? `<p class="blurb">${esc(sec.blurb)}</p>` : "");
+    sec.items.forEach(item => {
+      if(item.sub){ card.appendChild(el("div","sub", esc(item.sub))); return; }
+      card.appendChild(field(item, sec.id));
+    });
+    form.appendChild(card);
+  });
+});
+
+function selectedTypes(){
+  return [...document.querySelectorAll("[data-pick]:checked")].map(c => c.dataset.pick);
+}
+function applyTypes(){
+  const on = selectedTypes();
+  document.querySelectorAll("[data-key]").forEach(c => c.classList.toggle("hidden", !on.includes(c.dataset.key)));
+  jumpList.innerHTML = "";
+  MODEL.flatMap(p => p.sections)
+       .filter(s => !s.key || on.includes(s.key))
+       .forEach(s => {
+    const li = el("li");
+    li.innerHTML = `<a href="#sec-${s.id}">${esc(s.title)}<span id="prog-${s.id}"></span></a>`;
+    jumpList.appendChild(li);
+  });
+  progress();
+}
+
+/* ---------------------------------------------------------------- state */
+function collect(){
+  const data = { __types: selectedTypes() };
+  document.querySelectorAll("[data-id]").forEach(n => {
+    const id = n.dataset.id;
+    data[id] = data[id] || {};
+    if(n.type === "checkbox"){
+      if(n.checked){ data[id].opts = data[id].opts || []; data[id].opts.push(n.dataset.opt); }
+    } else if(n.dataset.other){
+      if(n.value.trim()) data[id].other = n.value.trim();
+    } else if(n.dataset.tbl){
+      const vals = [...n.querySelectorAll("input")].map(i=>i.value.trim());
+      if(vals.some(Boolean)){ data[id].rows = data[id].rows || []; data[id].rows.push(vals); }
+    } else if(n.value.trim()){
+      data[id].v = n.value.trim();
+    }
+  });
+  Object.keys(data).forEach(k => { if(k!=="__types" && !Object.keys(data[k]).length) delete data[k]; });
+  return data;
+}
+let t;
+function save(){
+  clearTimeout(t);
+  t = setTimeout(() => {
+    store = collect();
+    try{
+      localStorage.setItem(KEY, JSON.stringify(store));
+      document.getElementById("savedNote").textContent =
+        "Saved in this browser at " + new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}) + ".";
+    }catch(e){
+      document.getElementById("savedNote").textContent =
+        "Heads up: this browser won't save your progress, so finish in one go or download as you work.";
+    }
+    progress();
+  }, 250);
+}
+function progress(){
+  let done=0, total=0;
+  MODEL.flatMap(p=>p.sections).forEach(sec => {
+    const card = document.getElementById("sec-"+sec.id);
+    if(!card || card.classList.contains("hidden")) return;
+    let sd=0, st=0;
+    sec.items.filter(i=>!i.sub).forEach(i => {
+      st++;
+      const d = store[sec.id+"-"+i.n];
+      if(d && (d.v || d.opts || d.other || d.rows)) sd++;
+    });
+    done+=sd; total+=st;
+    const tag = document.getElementById("prog-"+sec.id);
+    if(tag) tag.textContent = sd + "/" + st;
+  });
+  const pc = total ? Math.round(done/total*100) : 0;
+  document.getElementById("pct").textContent = pc + "%";
+  document.getElementById("fill").style.width = pc + "%";
+}
+
+/* ---------------------------------------------------------------- output */
+function answers(){
+  const d = collect();
+  const name = d["1-1.1"]?.v || "Website questionnaire";
+  const out = [];
+  out.push(name.toUpperCase());
+  out.push("Website questionnaire — completed " + new Date().toLocaleDateString());
+  const types = MODEL.flatMap(p=>p.sections).filter(s=>s.key && d.__types.includes(s.key)).map(s=>s.label);
+  if(types.length) out.push("Business type: " + types.join(", "));
+  out.push("");
+
+  MODEL.forEach(part => {
+    const rows = [];
+    part.sections.forEach(sec => {
+      if(sec.key && !d.__types.includes(sec.key)) return;
+      const lines = [];
+      sec.items.forEach(item => {
+        if(item.sub) return;
+        const a = d[sec.id+"-"+item.n];
+        if(!a) return;
+        let val = "";
+        if(a.v) val = a.v;
+        if(a.opts) val = a.opts.join(", ");
+        if(a.other) val += (val ? " — also: " : "") + a.other;
+        if(a.rows) val = "\n" + a.rows.map(r => "     • " + r.filter(Boolean).join("  |  ")).join("\n");
+        lines.push("  " + item.n + "  " + item.q + "\n     " + val.replace(/\n\s*/g, "\n     ").trim());
+      });
+      if(lines.length) rows.push(sec.id + ". " + sec.title.toUpperCase() + "\n" + lines.join("\n\n"));
+    });
+    if(rows.length) out.push("=".repeat(52) + "\n" + part.part.toUpperCase() + "\n" + "=".repeat(52) + "\n\n" + rows.join("\n\n"));
+  });
+  return out.join("\n\n");
+}
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  setTimeout(()=>el.classList.remove("show"), 2600);
+}
+document.getElementById("download").onclick = () => {
+  const biz = (collect()["1-1.1"]?.v || "questionnaire").replace(/[^a-z0-9]+/gi,"-").toLowerCase();
+  const url = URL.createObjectURL(new Blob([answers()], {type:"text/plain"}));
+  const a = document.createElement("a");
+  a.href = url; a.download = biz + "-website-questionnaire.txt"; a.click();
+  URL.revokeObjectURL(url);
+  toast("Downloaded — please email it over");
+};
+document.getElementById("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(answers()); toast("Copied — paste it into an email"); }
+  catch(e){ toast("Couldn't copy. Try Download instead"); }
+};
+document.getElementById("print").onclick = () => window.print();
+document.getElementById("email").onclick = async () => {
+  const biz = collect()["1-1.1"]?.v || "";
+  const body = answers();
+  const subject = encodeURIComponent("Website questionnaire" + (biz ? " — " + biz : ""));
+  const open = b => { window.location.href = "mailto:" + STUDIO.email + "?subject=" + subject + "&body=" + encodeURIComponent(b); };
+
+  // Mail apps choke on very long links, so hand long answers over via the clipboard.
+  if(body.length <= 1500){ open(body); return; }
+  try{
+    await navigator.clipboard.writeText(body);
+    toast("Answers copied — paste them into the email");
+    open("Paste your answers here (they're on your clipboard), then send.\n\n");
+  }catch(e){
+    toast("Tap Download instead, then attach the file");
+  }
+};
+document.getElementById("sendTop").onclick = () =>
+  document.getElementById("finish").scrollIntoView({behavior:"smooth"});
+document.getElementById("jumpBtn").onclick = (e) => {
+  const n = document.getElementById("jump");
+  n.classList.toggle("open");
+  e.target.setAttribute("aria-expanded", n.classList.contains("open"));
+};
+jumpList.addEventListener("click", () => document.getElementById("jump").classList.remove("open"));
+document.getElementById("clear").onclick = (e) => {
+  e.preventDefault();
+  if(confirm("This deletes every answer on this device. Continue?")){
+    try{ localStorage.removeItem(KEY); }catch(err){}
+    location.reload();
+  }
+};
+document.getElementById("footer").innerHTML =
+  esc(STUDIO.name) + " &middot; <a href='mailto:" + esc(STUDIO.email) + "' style='color:var(--teal)'>" + esc(STUDIO.email) + "</a>";
+
+applyTypes();
+progress();
+window.addEventListener("beforeunload", () => { try{ localStorage.setItem(KEY, JSON.stringify(collect())); }catch(e){} });
+</script>
