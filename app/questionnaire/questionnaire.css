@@ -483,6 +483,23 @@
   .webq .bar-in {
     gap: 9px;
   }
+  .webq .btn {
+    font-size: 12px;
+    padding: 6px 10px;
+    min-height: 32px;
+  }
+  .webq .bar-in .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: center;
+  }
+  .webq .actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .webq .actions .btn {
+    width: 100%;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .webq * {
